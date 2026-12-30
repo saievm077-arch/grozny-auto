@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GROZNY AUTO: автосервис в Грозном</title>
+<meta name="claude:search" content="Одностраничный сайт автосервиса GROZNY AUTO в Грозном, чёрный с золотом. Услуги, преимущества, цены, форма записи на ремонт и контакты.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08080a;--panel:#131316;--text:#f3efe6;--mute:#a8a296;--gold:#d4ab52;--light:#f4d98c;--line:#34301f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Manrope,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.logo{font-family:Unbounded,Manrope,sans-serif;line-height:1.2}
+h2{font-size:clamp(1.5rem,4vw,2.4rem);margin-bottom:32px}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,100% - 36px);margin:auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:16px}
+.logo{color:var(--gold);font-weight:700;white-space:nowrap}
+nav{display:flex;gap:28px;align-items:center}
+nav a:hover{color:var(--light)}
+#burger{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 14px;font:inherit}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:#171204;font:800 1rem Manrope,sans-serif;padding:13px 26px;cursor:pointer;transition:.25s;text-align:center}
+.btn:hover{background:var(--light);transform:translateY(-2px)}
+.ghost{background:none;color:var(--light)}
+.ghost:hover{color:#171204}
+:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.hero{padding:clamp(56px,10vw,120px) 0 40px;background:radial-gradient(ellipse at 70% 100%,#2c230d,transparent 65%);overflow:hidden}
+h1{font-size:clamp(1.75rem,6.4vw,4.4rem);max-width:15ch;animation:in .8s both}
+.hero p{color:var(--mute);max-width:52ch;margin:22px 0 30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero svg{display:block;width:min(760px,100%);margin:30px 0 0 auto;animation:drive 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+@keyframes drive{from{opacity:0;transform:translateX(30%)}}
+section{padding:clamp(60px,8vw,100px) 0}
+.row{display:grid;grid-template-columns:1fr 2fr auto;gap:20px;align-items:center;border-top:1px solid var(--line);padding:26px 0;transition:.25s}
+.row:hover{border-color:var(--gold)}
+.row h3{font-size:1.1rem;color:var(--light)}
+.row p,.why p{color:var(--mute)}
+.alt{background:var(--panel)}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:36px 60px}
+.why div{border-left:3px solid var(--gold);padding-left:20px}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+dt{color:var(--gold);font-weight:800}
+dd{margin-bottom:18px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute)}
+dialog{margin:auto;width:min(460px,100% - 24px);background:var(--panel);color:var(--text);border:1px solid var(--gold);padding:26px;max-height:90%}
+dialog::backdrop{background:#000c}
+dialog[open]{animation:in .3s}
+dialog h3{margin-bottom:16px}
+label{display:block;margin-bottom:12px;font-weight:600}
+input,select,textarea{width:100%;margin-top:4px;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:11px;font:inherit}
+#result{white-space:pre-wrap;margin:14px 0}
+@media(max-width:760px){
+#burger{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:22px;border-bottom:1px solid var(--gold)}
+nav.open{display:flex}
+.row,.why,.contacts{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#dock{display:none}
+@media(max-width:760px){#dock{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}footer{padding-bottom:100px}}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:linear-gradient(150deg,#1b1a17,#0e0e10);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;transition:.3s}
+.card:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 18px 40px #d4ab5222}
+.card i{font-style:normal;font-size:2rem}.card h3{color:var(--light)}.card p{color:var(--mute);flex:1}.card small{color:var(--gold);font-weight:800}
+.btn,input,select,textarea,dialog{border-radius:10px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.shot{position:relative;aspect-ratio:4/3;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#3a2e10,#101013 70%);color:var(--gold);cursor:pointer;font:600 .95rem Manrope,sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;transition:.3s}
+.shot:hover{border-color:var(--gold);transform:scale(1.02)}
+.shot svg{width:76%}.shot b{font-size:3.5rem;line-height:1}.shot span{color:var(--text)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot img+span{position:absolute;left:0;right:0;bottom:0;background:#000b;padding:6px;z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:none;border:1px solid var(--line);border-radius:30px;color:var(--text);padding:9px 18px;font:600 .95rem Manrope,sans-serif;cursor:pointer;transition:.25s}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--gold);color:var(--light);background:#d4ab521a}
+#models{margin-top:22px;min-height:44px;animation:in .4s}
+#big img{width:100%;border-radius:10px}#big{text-align:center;margin-bottom:14px}#big svg{width:100%}#big b{font-size:5rem}
+.js section .wrap{opacity:0;transform:translateY(24px);transition:.7s}.js section .wrap.seen{opacity:1;transform:none}
+body.netlify #dock{bottom:64px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;gap:10px}.shot b{font-size:2.4rem}.hero .actions .btn{width:100%}body.netlify footer{padding-bottom:170px}}
+@media(prefers-reduced-motion:reduce){.js section .wrap{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="auto" viewBox="0 0 400 130">
+<path fill="currentColor" d="M14 92 18 70Q40 60 92 55L140 24Q160 14 210 15Q262 17 298 52L368 63Q388 70 386 94L350 98A36 36 0 0 0 278 98L134 98A36 36 0 0 0 62 98Z"/>
+<path fill="#08080a" d="M112 55 148 30Q160 24 196 24V55ZM208 24Q250 24 278 54H208Z"/>
+<g fill="#08080a" stroke="#d4ab52" stroke-width="5"><circle cx="98" cy="98" r="27"/><circle cx="314" cy="98" r="27"/></g>
+</symbol>
+</svg>
+
+<header><div class="wrap bar">
+<a class="logo" href="#top">GROZNY AUTO</a>
+<button id="burger" aria-expanded="false">Меню</button>
+<nav id="nav"><a href="#services">Услуги</a><a href="#why">Преимущества</a><a href="#gallery">Галерея</a><a href="#cars">Марки</a><a href="#contacts">Контакты</a><button class="btn" data-book>Записаться на ремонт</button></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>Профессиональный ремонт автомобилей</h1>
+<p>Автосервис в Грозном: найдём причину неисправности, согласуем с вами работы и вернём машину в строй.</p>
+<div class="actions"><button class="btn" data-book>Записаться на ремонт</button><a class="btn ghost" href="#services">Посмотреть услуги</a></div>
+<svg viewBox="0 0 400 130" style="color:#d4ab52" role="img" aria-label="Силуэт автомобиля"><use href="#auto"/></svg>
+</div></div>
+
+<section id="services"><div class="wrap">
+<h2>Услуги</h2>
+<div class="cards"><article class="card"><i aria-hidden="true">🔍</i><h3>Диагностика</h3><p>Компьютерная проверка электроники, двигателя и тормозов. Объясняем, что неисправно.</p><small>Цена зависит от сложности работ</small><button class="btn ghost" data-book="Диагностика">Записаться</button></article><article class="card"><i aria-hidden="true">⚙️</i><h3>Ремонт двигателя</h3><p>От устранения течей и замены ремня ГРМ до капитального ремонта.</p><small>Цена зависит от сложности работ</small><button class="btn ghost" data-book="Ремонт двигателя">Записаться</button></article><article class="card"><i aria-hidden="true">🛢️</i><h3>Замена масла</h3><p>Масло и фильтры по допускам производителя вашего автомобиля.</p><small>Цена зависит от сложности работ</small><button class="btn ghost" data-book="Замена масла">Записаться</button></article><article class="card"><i aria-hidden="true">🛞</i><h3>Ходовая часть</h3><p>Амортизаторы, рычаги, сайлентблоки, подшипники и рулевое управление.</p><small>Цена зависит от сложности работ</small><button class="btn ghost" data-book="Ходовая часть">Записаться</button></article></div>
+</div></section>
+
+<section id="why" class="alt"><div class="wrap">
+<h2>Почему выбирают нас</h2>
+<div class="why">
+<div><h3>Цена до начала работ</h3><p>Согласуем стоимость заранее и не делаем лишнего без вашего согласия.</p></div>
+<div><h3>Сначала диагностика</h3><p>Ищем причину поломки, а не меняем детали наугад.</p></div>
+<div><h3>Выбор запчастей</h3><p>Предлагаем оригинал и проверенные аналоги под ваш бюджет.</p></div>
+<div><h3>Понятные объяснения</h3><p>Покажем заменённые детали и расскажем, что было сделано.</p></div>
+</div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+<h2>Автомобили и автосервис</h2>
+<div class="gallery"><button class="shot"><svg viewBox="0 0 400 130"><use href="#auto"/></svg><img src="photos/1.jpg" alt="Седаны" loading="lazy" onerror="this.remove()"><span>Седаны</span></button><button class="shot"><b>🔧</b><img src="photos/2.jpg" alt="Ремонтная зона" loading="lazy" onerror="this.remove()"><span>Ремонтная зона</span></button><button class="shot"><b>💻</b><img src="photos/3.jpg" alt="Диагностика" loading="lazy" onerror="this.remove()"><span>Диагностика</span></button><button class="shot"><b>🛞</b><img src="photos/4.jpg" alt="Ходовая часть" loading="lazy" onerror="this.remove()"><span>Ходовая часть</span></button><button class="shot"><b>🛢️</b><img src="photos/5.jpg" alt="Замена масла" loading="lazy" onerror="this.remove()"><span>Замена масла</span></button><button class="shot"><svg viewBox="0 0 400 130"><use href="#auto"/></svg><img src="photos/6.jpg" alt="Выдача автомобиля" loading="lazy" onerror="this.remove()"><span>Выдача автомобиля</span></button></div>
+</div></section>
+<section id="cars" class="alt"><div class="wrap">
+<h2>Марки и модели</h2>
+<p style="color:var(--mute);margin-bottom:18px">Выберите марку, затем модель, чтобы записаться.</p>
+<div class="chips" id="brands"></div><div class="chips" id="models"></div>
+</div></section>
+<section id="contacts" class="alt"><div class="wrap">
+<h2>Контакты</h2>
+<div class="contacts">
+<dl><dt>Адрес</dt><dd id="addr"></dd><dt>Телефон</dt><dd id="tel"></dd><dt>Часы работы</dt><dd id="hours"></dd></dl>
+<div><p style="margin-bottom:20px">Оставьте заявку: укажите машину, услугу и удобный день.</p><button class="btn" data-book>Записаться на ремонт</button><br><a class="btn ghost" style="margin:12px 0 0" href="https://yandex.ru/maps/?text=%D0%93%D1%80%D0%BE%D0%B7%D0%BD%D1%8B%D0%B9%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%90%D0%B1%D0%B4%D1%83%D0%BB-%D0%9A%D0%B5%D1%80%D0%B8%D0%BC%D0%B0%20%D0%90%D1%80%D1%81%D0%B0%D1%85%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0%2C%203%D0%90" target="_blank" rel="noopener">Построить маршрут</a></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> GROZNY AUTO, Грозный</div></footer>
+
+<div id="dock"><a class="btn" href="tel:+79226777629">Позвонить</a><a class="btn ghost" href="https://wa.me/79226777629" target="_blank" rel="noopener">WhatsApp</a></div>
+<dialog id="view"><div id="big"></div><div class="actions"><button class="btn" data-go>Записаться на ремонт</button><button class="btn ghost" data-close>Закрыть</button></div></dialog>
+<dialog id="book">
+<h3>Запись на ремонт</h3>
+<form id="form">
+<label>Ваше имя<input name="n" required></label>
+<label>Телефон <small style="color:#8f8b85;font-weight:400">(Пишите свой сотовый номер)</small><input name="p" type="tel" required minlength="6"></label>
+<label>Марка<select name="brand" required></select></label>
+<label>Модель<select name="model" required></select></label>
+<label>Год выпуска<select name="year" required></select></label><input type="hidden" name="a">
+<label>Услуга<select name="s"><option>Диагностика</option><option>Ремонт двигателя</option><option>Замена масла</option><option>Ходовая часть</option></select></label>
+<label>Удобная дата<input name="d" type="date"></label>
+<label>Время (с 9:00 до 22:00)<select name="t" required><option value="">Выберите время</option><option>9:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option></select></label>
+<label>Дополнение <small style="color:#8f8b85;font-weight:400">(необязательно)</small><textarea name="extra" rows="3" maxlength="500" placeholder="Что случилось с машиной?"></textarea></label>
+<div class="actions"><button class="btn">Отправить в WhatsApp</button><button type="button" class="btn ghost" data-close>Закрыть</button></div>
+</form>
+<div id="done" hidden><p id="note"></p><p id="result"></p><div class="actions"><a class="btn" id="wa" target="_blank" rel="noopener">Открыть WhatsApp</a><button class="btn" id="copy">Скопировать заявку</button><button class="btn ghost" data-close>Закрыть</button></div></div>
+</dialog>
+
+<script>
+// ЗАПОЛНИТЕ СВОИ ДАННЫЕ. Номер: только цифры, например 79280000000
+const SCRIPT_URL = ''; // ссылка /exec из Apps Script для уведомлений в Telegram
+const PHONE = '79226777629';
+const ADDRESS = 'город Грозный, ул. Арсаханова Абдул-Керима, 3А';
+const HOURS = 'С 9:00 до 22:00';
+
+const $ = s => document.querySelector(s);
+$('#addr').textContent = ADDRESS;
+$('#hours').textContent = HOURS;
+$('#year').textContent = new Date().getFullYear();
+if (PHONE) { const a = document.createElement('a'); a.href = 'tel:+' + PHONE; a.textContent = '8 922 677-76-29'; $('#tel').append(a); }
+else $('#tel').textContent = 'Укажите номер телефона';
+
+const nav = $('#nav'), burger = $('#burger');
+const menu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+burger.onclick = () => menu(!nav.classList.contains('open'));
+nav.onclick = () => menu(false);
+
+document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => {
+  $('#form').hidden = false; $('#done').hidden = true;
+  if (b.dataset.book) $('#form').s.value = b.dataset.book;
+  $('#book').showModal();
+}));
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const c = e.target.elements;
+  c.a.value = (c.brand.value === 'Другая' ? 'Другая марка' : c.brand.value + ' ' + (c.model.value === 'Другая' ? '(другая модель)' : c.model.value)) + ', ' + c.year.value;
+  const f = e.target.elements;
+  const text = `Заявка в GROZNY AUTO\nИмя: ${f.n.value}\nТелефон: ${f.p.value}\nАвто: ${f.a.value || 'не указано'}\nУслуга: ${f.s.value}\nДата: ${f.d.value || 'любая'}\nВремя: ${f.t.value}\nДополнение: ${f.extra.value.trim() || 'нет'}`;
+  $('#result').textContent = text;
+  $('#note').textContent = 'Открываем WhatsApp. Нажмите там «Отправить», чтобы заявка дошла. Если он не открылся, нажмите кнопку ниже.';
+  const url = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
+  $('#wa').href = url;
+  navigator.clipboard?.writeText(text).catch(() => {});
+  if (SCRIPT_URL) fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(new FormData(e.target)) }).catch(() => {});
+  location.href = url;
+  e.target.hidden = true; $('#done').hidden = false;
+};
+$('#copy').onclick = async e => {
+  try { await navigator.clipboard.writeText($('#result').textContent); e.target.textContent = 'Скопировано'; }
+  catch { getSelection().selectAllChildren($('#result')); e.target.textContent = 'Текст выделен, скопируйте его'; }
+};
+
+const CARS = {'Lada':'Granta,Vesta,Niva,Largus,Priora','Toyota':'Camry,Corolla,RAV4,Land Cruiser,Land Cruiser Prado','Kia':'Rio,Cerato,K5,Sportage,Sorento','Hyundai':'Solaris,Elantra,Sonata,Creta,Tucson,Santa Fe','Mercedes-Benz':'C-класс,E-класс,S-класс,GLE,G-класс','BMW':'3 серии,5 серии,7 серии,X5,X6','Audi':'A4,A6,A8,Q5,Q7','Volkswagen':'Polo,Jetta,Passat,Tiguan,Touareg','Skoda':'Rapid,Octavia,Superb,Kodiaq','Renault':'Logan,Sandero,Duster,Kaptur','Nissan':'Almera,Teana,Qashqai,X-Trail,Patrol','Lexus':'ES,IS,RX,GX,LX','Haval':'Jolion,F7,H9','Chery':'Tiggo 4,Tiggo 7,Tiggo 8','Geely':'Coolray,Atlas,Monjaro'};
+const bf = $('#form').elements;
+const fill = (sel, list, first) => sel.replaceChildren(new Option(first, ''), ...list.map(x => new Option(x, x)));
+const setBrand = b => {
+  bf.brand.value = b;
+  const other = b === 'Другая';
+  fill(bf.model, other ? ['Другая'] : (CARS[b] ? CARS[b].split(',').concat('Другая') : []), 'Выберите модель');
+  if (other) bf.model.value = 'Другая';
+};
+fill(bf.brand, [...Object.keys(CARS), 'Другая'], 'Выберите марку');
+fill(bf.year, Array.from({ length: 38 }, (_, i) => String(2027 - i)).concat('До 1990'), 'Выберите год');
+setBrand('');
+bf.brand.onchange = () => setBrand(bf.brand.value);
+const now = new Date();
+bf.d.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const chip = (text, fn) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = text; b.onclick = () => fn(b); return b; };
+const openBook = () => { $('#form').hidden = false; $('#done').hidden = true; $('#book').showModal(); };
+$('#brands').append(...Object.keys(CARS).map(name => chip(name, btn => {
+  document.querySelectorAll('#brands .chip').forEach(c => c.setAttribute('aria-pressed', c === btn));
+  $('#models').replaceChildren(...CARS[name].split(',').map(m => chip(m, () => { setBrand(name); bf.model.value = m; openBook(); })));
+})));
+document.querySelectorAll('.shot').forEach(s => s.onclick = () => { $('#big').innerHTML = s.innerHTML; $('#view').showModal(); });
+$('#view').querySelector('[data-go]').onclick = () => { $('#view').close(); openBook(); };
+$('#view').querySelector('[data-close]').onclick = () => $('#view').close();
+if (location.hostname.endsWith('netlify.app')) document.body.classList.add('netlify');
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('seen'); io.unobserve(x.target); } }));
+  document.querySelectorAll('section .wrap').forEach(w => io.observe(w));
+}
+</script>
+</body>
+</html>
